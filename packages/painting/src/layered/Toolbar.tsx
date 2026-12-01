@@ -5,7 +5,7 @@ import {
   type ToolbarFileNavigationProps,
   type ToolbarOccupiedSpace,
 } from '../toolbar';
-import { Icon, type IconName } from '@hamster-note/components';
+import { Button, Icon, type IconName } from '@hamster-note/components';
 import { useCallback, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { LayeredEditorController, LayeredEditorTool } from '../core/layeredEditorController';
 import type { PressureMode } from '../model/document';
@@ -136,8 +136,8 @@ export function Toolbar({
     }
   };
   const menuButton = (panel: Panel, label: string) => (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
       aria-label={label}
       className={panel === 'zoom' ? 'hn-painting-zoom' : undefined}
       disabled={panel === 'stroke' && !supportedColor}
@@ -183,7 +183,7 @@ export function Toolbar({
       ) : (
         <Icon name="settings" />
       )}
-    </button>
+    </Button>
   );
   if (!inputReady) return null;
   return (
@@ -246,8 +246,8 @@ export function Toolbar({
               {openPanel === 'tools' ? (
                 <>
                   {TOOLS.map(([tool, label, icon]) => (
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
                       role="menuitemradio"
                       aria-checked={activeTool === tool}
                       key={tool}
@@ -258,7 +258,7 @@ export function Toolbar({
                     >
                       <Icon name={icon} />
                       {label}
-                    </button>
+                    </Button>
                   ))}
                 </>
               ) : null}
@@ -353,10 +353,10 @@ export function Toolbar({
                         {COLORS.map(([name, color]) => {
                           const selected = style.color.toLowerCase() === color.toLowerCase();
                           return (
-                            <button
+                            <Button
                               key={color}
                               style={{ '--swatch-color': color } as CSSProperties}
-                              type="button"
+                              variant="ghost"
                               aria-label={name}
                               title={`${name}，用于绘图或形状`}
                               className="hn-painting-color"
@@ -367,12 +367,12 @@ export function Toolbar({
                               <span style={{ background: color }} aria-hidden="true">
                                 {selected ? '✓' : ''}
                               </span>
-                            </button>
+                            </Button>
                           );
                         })}
                         {inlinePickers ? (
-                          <button
-                            type="button"
+                          <Button
+                            variant="ghost"
                             className="hn-painting-color hn-painting-custom-color"
                             aria-label="自由取色"
                             title="自由取色"
@@ -390,7 +390,7 @@ export function Toolbar({
                             }
                           >
                             <span aria-hidden="true" />
-                          </button>
+                          </Button>
                         ) : (
                           <label
                             className="hn-painting-custom-color"
@@ -539,24 +539,24 @@ export function Toolbar({
       }
     >
       <div className="hn-painting-group">
-        <button
-          type="button"
+        <Button
+          variant="ghost"
           aria-label="撤销"
           title="撤销"
           disabled={!history.canUndo}
           onClick={() => controller.undo()}
         >
           <Icon name="undo" />
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="ghost"
           aria-label="重做"
           title="重做"
           disabled={!history.canRedo}
           onClick={() => controller.redo()}
         >
           <Icon name="redo" />
-        </button>
+        </Button>
         <ToolbarFileMenu {...fileNavigation} layout={layout} onOpen={() => closePanel(false)} />
       </div>
       <span className="hn-painting-divider" aria-hidden="true" />
@@ -568,44 +568,44 @@ export function Toolbar({
       <span className="hn-painting-divider" aria-hidden="true" />
       <div className="hn-painting-group" role="group" aria-label="画布操作">
         {menuButton('settings', '设置')}
-        <button
-          type="button"
+        <Button
+          variant="ghost"
           aria-label="选择"
           title="选择"
           aria-pressed={activeTool === 'selection'}
           onClick={() => controller.setTool('selection')}
         >
           <Icon name="mouse" />
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="ghost"
           aria-label="橡皮擦"
           title="橡皮擦"
           aria-pressed={activeTool === 'eraser'}
           onClick={() => controller.setTool('eraser')}
         >
           <Icon name="eraser" />
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="ghost"
           aria-label="套索"
           title="套索"
           aria-pressed={activeTool === 'lasso'}
           onClick={() => controller.setTool('lasso')}
         >
           <Icon name="lasso" />
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="ghost"
           aria-label="移动"
           title="移动"
           aria-pressed={activeTool === 'pan'}
           onClick={() => controller.setTool('pan')}
         >
           <Icon name="drag" />
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="ghost"
           aria-label="清空画布"
           title="清空画布（可撤销）"
           disabled={document.objects.length === 0}
@@ -620,7 +620,7 @@ export function Toolbar({
           }}
         >
           <Icon name="delete" />
-        </button>
+        </Button>
       </div>
     </ToolbarShell>
   );

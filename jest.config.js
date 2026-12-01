@@ -67,8 +67,7 @@ const legacyWebProject = {
     '^@hamster-note/painting/(.*)$': '<rootDir>/packages/painting/src/$1',
     '^@hamster-note/painting-board$': '<rootDir>/packages/painting-board/src/index.tsx',
     '^@hamster-note/painting-board/(.*)$': '<rootDir>/packages/painting-board/src/$1',
-    // @hamster-note/components 的 exports 仅提供 import 条件，jest 默认走 require，
-    // 这里直接映射到 ESM 产物，配合下方 transformIgnorePatterns 经 babel 转译。
+    // Web 入口没有 require 条件，Jest 通过 Babel 转译对应的 ESM 产物。
     // pnpm 将此依赖链接到使用它的 workspace，而非仓库根 node_modules。
     '^@hamster-note/components$':
       '<rootDir>/packages/painting/node_modules/@hamster-note/components/dist/index.js',
@@ -107,6 +106,8 @@ const coreNodeProject = {
   },
 };
 
+const [expoDependencyIgnore, ...expoPluginIgnores] = jestExpoPreset.transformIgnorePatterns;
+
 const nativeProject = {
   ...jestExpoPreset,
   displayName: 'native',
@@ -114,6 +115,11 @@ const nativeProject = {
   testMatch: ['<rootDir>/tests/jest/native/**/*.native.test.tsx'],
   setupFilesAfterEnv: ['<rootDir>/tests/jest/native/setup.cjs'],
   transform: expoTransform,
+  // Extend only the Expo dependency allowlist so its plugin exclusions still apply.
+  transformIgnorePatterns: [
+    expoDependencyIgnore.replace('(?!(.pnpm|', '(?!(.pnpm|@hamster-note/components/dist-native/|'),
+    ...expoPluginIgnores,
+  ],
 };
 
 export default {

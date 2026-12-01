@@ -1,4 +1,31 @@
+import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
+
+test('painting button states survive the host components stylesheet', async ({ page }) => {
+  await page.goto('/painting.html');
+  const toolbar = page.getByRole('toolbar');
+  await expect(toolbar).toBeVisible();
+  const require = createRequire(new URL('../../packages/painting/package.json', import.meta.url));
+  await page.addStyleTag({ path: require.resolve('@hamster-note/components/styles.css') });
+
+  const select = toolbar.getByRole('button', { name: '选择', exact: true });
+  await expect(select).toHaveClass(/\bhn-button--ghost\b/);
+  await expect(select).toHaveAttribute('aria-pressed', 'false');
+  await select.hover();
+  await expect(select).toHaveCSS('background-color', 'rgb(232, 235, 241)');
+  await page.mouse.down();
+  await expect(select).toHaveCSS('background-color', 'rgb(222, 226, 234)');
+  await page.mouse.up();
+  await expect(select).toHaveAttribute('aria-pressed', 'true');
+  await expect(select).toHaveCSS('background-color', 'rgb(101, 87, 200)');
+  await page.mouse.move(0, 0);
+  await expect(select).toHaveCSS('background-color', 'rgb(113, 99, 217)');
+
+  const undo = toolbar.getByRole('button', { name: '撤销', exact: true });
+  await expect(undo).toBeDisabled();
+  await expect(undo).toHaveCSS('opacity', '1');
+  await expect(undo).toHaveCSS('color', 'rgb(154, 165, 181)');
+});
 
 test('public lightweight artifact serves reader/notes contract adapters without drawing runtime', async ({
   page,

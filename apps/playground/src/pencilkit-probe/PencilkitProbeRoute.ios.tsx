@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Button } from '@hamster-note/components/button';
 import {
   PaintingPencilkitView,
   clearStrokesLog,
@@ -135,21 +136,18 @@ export default function PencilkitProbeRoute() {
           </Text>
         </ScrollView>
         <View style={styles.buttonRow}>
-          <Pressable
+          <Button
             testID={PENCILKIT_PROBE_TEST_IDS.export}
-            style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+            variant="primary"
+            size="small"
             onPress={handleExport}
             disabled={exportState === 'busy'}
           >
-            <Text style={styles.buttonText}>{exportState === 'busy' ? '导出中…' : '导出日志'}</Text>
-          </Pressable>
-          <Pressable
-            testID={PENCILKIT_PROBE_TEST_IDS.clear}
-            style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
-            onPress={handleClear}
-          >
-            <Text style={styles.buttonText}>清空</Text>
-          </Pressable>
+            {exportState === 'busy' ? '导出中…' : '导出日志'}
+          </Button>
+          <Button testID={PENCILKIT_PROBE_TEST_IDS.clear} size="small" onPress={handleClear}>
+            清空
+          </Button>
           {exportState === 'error' ? (
             <Text style={styles.errorText}>导出失败，请重试或改用 Xcode Console 取日志</Text>
           ) : null}
@@ -219,20 +217,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-  },
-  button: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 6,
-    backgroundColor: '#1B6EF3',
-  },
-  buttonPressed: {
-    opacity: 0.7,
-  },
-  buttonText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#FFFFFF',
   },
   errorText: {
     fontSize: 12,

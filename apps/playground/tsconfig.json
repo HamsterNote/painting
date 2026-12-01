@@ -3,6 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
+      // The painting DOM sources use the root export. Native screens use platform-resolved subpaths.
+      "@hamster-note/components": ["./node_modules/@hamster-note/components/dist/index"],
       "@hamster-note/painting": ["../../packages/painting/src/index.ts"],
       "@hamster-note/painting/*": ["../../packages/painting/src/*"],
       "@hamster-note/painting-board": ["../../packages/painting-board/src/index.tsx"]
