@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-01
+
+`@hamster-note/painting` 与 `@hamster-note/painting-board` 同步发布，后者精确依赖 painting `0.9.3`。
+
+- HAM-446：WebView 工具栏和 React Native 面板复用 components 0.4 的按钮，沿用现有工具交互。
+
 ## [0.9.2] - 2026-11-14
 
 `@hamster-note/painting` 与 `@hamster-note/painting-board` 同步发布，后者精确依赖 painting `0.9.2`。
