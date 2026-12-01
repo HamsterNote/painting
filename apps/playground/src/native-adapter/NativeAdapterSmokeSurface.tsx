@@ -18,7 +18,8 @@
  * 入口（纯 TS、无平台依赖，Metro 与 tsc 都可解析）。
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Button } from '@hamster-note/components/button';
 import {
   Gesture,
   GestureDetector,
@@ -340,15 +341,14 @@ export default function NativeAdapterSmokeSurface() {
           </View>
 
           {/* 重置：先 destroy 触发可观察取消，再新建 adapter/session */}
-          <Pressable
+          <Button
             testID={NATIVE_ADAPTER_SMOKE_TEST_IDS.reset}
             onPress={handleReset}
-            accessibilityRole="button"
             accessibilityLabel="重置会话"
-            style={({ pressed }) => [styles.resetButton, pressed && styles.resetButtonPressed]}
+            style={styles.resetButton}
           >
-            <Text style={styles.resetButtonText}>重置会话（先 destroy 取消残留）</Text>
-          </Pressable>
+            重置会话（先 destroy 取消残留）
+          </Button>
         </View>
       </ScrollView>
     </GestureHandlerRootView>
@@ -458,18 +458,5 @@ const styles = StyleSheet.create({
   },
   resetButton: {
     alignSelf: 'stretch',
-    alignItems: 'center',
-    paddingVertical: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#D8D4C8',
-    backgroundColor: '#FFFFFF',
-  },
-  resetButtonPressed: {
-    backgroundColor: '#F1F0EB',
-  },
-  resetButtonText: {
-    fontSize: 14,
-    color: '#3A3C41',
   },
 });

@@ -1,5 +1,6 @@
+import { Button } from '@hamster-note/components/button';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { AppState, StyleSheet, Switch, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { PaintingPencilkitView, isPencilkitDemoAvailable } from '@hamster-note/painting-pencilkit';
 import {
@@ -226,16 +227,16 @@ export default function LayeredEditorRoute() {
           </Text>
         ) : null}
         {requested && fault ? (
-          <Pressable
-            accessibilityRole="button"
+          <Button
+            variant="ghost"
             onPress={() => {
               setFault('');
               transport.current = [];
               enqueue({ type: 'reset', contextKey: '', id: 0 });
             }}
           >
-            <Text>重试</Text>
-          </Pressable>
+            重试
+          </Button>
         ) : null}
       </View>
       <View style={styles.editor}>

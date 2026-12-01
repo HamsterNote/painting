@@ -158,7 +158,7 @@
     ]
   },
   "dependencies": {
-    "@hamster-note/components": "0.3.0",
+    "@hamster-note/components": "0.4.0-beta.0",
     "perfect-freehand": "1.2.3",
     "polyclip-ts": "0.16.8",
     "robust-predicates": "2.0.4",
