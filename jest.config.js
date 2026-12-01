@@ -106,6 +106,8 @@ const coreNodeProject = {
   },
 };
 
+const [expoDependencyIgnore, ...expoPluginIgnores] = jestExpoPreset.transformIgnorePatterns;
+
 const nativeProject = {
   ...jestExpoPreset,
   displayName: 'native',
@@ -113,10 +115,11 @@ const nativeProject = {
   testMatch: ['<rootDir>/tests/jest/native/**/*.native.test.tsx'],
   setupFilesAfterEnv: ['<rootDir>/tests/jest/native/setup.cjs'],
   transform: expoTransform,
-  // Keep the preset's exclusions for other packages and compile components' native ESM.
-  transformIgnorePatterns: jestExpoPreset.transformIgnorePatterns.map(
-    (pattern) => `^(?!.*[/]node_modules[/]@hamster-note[/]components[/]dist-native[/])${pattern}`
-  ),
+  // Extend only the Expo dependency allowlist so its plugin exclusions still apply.
+  transformIgnorePatterns: [
+    expoDependencyIgnore.replace('(?!(.pnpm|', '(?!(.pnpm|@hamster-note/components/dist-native/|'),
+    ...expoPluginIgnores,
+  ],
 };
 
 export default {

@@ -3,12 +3,16 @@ export const toolbarStyles = `
 .hn-painting-toolbar { box-sizing:border-box; color:#526174; font:14px/20px system-ui,sans-serif; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 .hn-painting-toolbar * { box-sizing:border-box; }
 .hn-painting-toolbar button, .hn-painting-collapse { appearance:none; border:0; background:transparent; color:inherit; font:inherit; font-weight:600; border-radius:12px; min-width:44px; height:44px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0 12px; cursor:pointer; white-space:nowrap; }
-.hn-painting-toolbar button:hover:enabled { background:#E8EBF1; }
-.hn-painting-toolbar button:active:enabled { background:#DEE2EA; }
-.hn-painting-toolbar button[aria-pressed="true"], .hn-painting-toolbar button[aria-checked="true"] { background:#7163D9; color:#FFF; }
-.hn-painting-toolbar button[aria-pressed="true"]:hover, .hn-painting-toolbar button[aria-checked="true"]:hover { background:#6557C8; }
-.hn-painting-toolbar button:disabled { color:#9AA5B5; cursor:default; }
+.hn-painting-toolbar .hn-button.hn-button--ghost { color:inherit; transition:none; }
+/* Match the toolbar states even when a host loads the shared Button styles. */
+.hn-painting-toolbar :is(button, .hn-button):hover:enabled { background:#E8EBF1; color:inherit; }
+.hn-painting-toolbar :is(button, .hn-button):active:enabled { background:#DEE2EA; }
+.hn-painting-toolbar :is(button, .hn-button):is([aria-pressed="true"], [aria-checked="true"]) { background:#7163D9; color:#FFF; }
+.hn-painting-toolbar :is(button, .hn-button):is([aria-pressed="true"], [aria-checked="true"]):hover { background:#6557C8; }
+.hn-painting-toolbar :is(button, .hn-button):is([aria-pressed="true"], [aria-checked="true"]):hover:enabled { color:#FFF; }
+.hn-painting-toolbar :is(button, .hn-button):disabled { color:#9AA5B5; cursor:default; opacity:1; }
 .hn-painting-toolbar :is(button,input,select):focus-visible { outline:2px solid #7163D9; outline-offset:2px; }
+.hn-painting-toolbar .hn-button:focus-visible { box-shadow:none; }
 .hn-painting-toolbar svg { width:18px; height:18px; flex-shrink:0; }
 .hn-painting-toolbar .hn-painting-zoom { width:72px; min-width:72px; max-width:72px; flex:0 0 72px; font-variant-numeric:tabular-nums; }
 .hn-painting-width label { display:flex; align-items:center; gap:8px; white-space:nowrap; }
