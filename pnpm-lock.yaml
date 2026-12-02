@@ -5,7 +5,6 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@hamster-note/components@0.4.0-beta.0': file:vendor/hamster-note-components-0.4.0-beta.0.tgz
   '@types/react': 19.2.18
   '@types/react-dom': 19.2.7
 
@@ -115,8 +114,8 @@ importers:
         specifier: ~57.0.16
         version: 57.0.16(@expo/log-box@57.0.4)(expo@57.0.24)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/jest-preset@0.86.3(@babel/core@7.29.7)(react@19.2.3))(@react-native/metro-config@0.86.3(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)
       '@hamster-note/components':
-        specifier: file:../../vendor/hamster-note-components-0.4.0-beta.0.tgz
-        version: file:vendor/hamster-note-components-0.4.0-beta.0.tgz(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/jest-preset@0.86.3(@babel/core@7.29.7)(react@19.2.3))(@react-native/metro-config@0.86.3(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)
+        specifier: 0.4.0-beta.0
+        version: 0.4.0-beta.0(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/jest-preset@0.86.3(@babel/core@7.29.7)(react@19.2.3))(@react-native/metro-config@0.86.3(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)
       '@hamster-note/painting':
         specifier: '*'
         version: link:../../packages/painting
@@ -191,8 +190,8 @@ importers:
   packages/painting:
     dependencies:
       '@hamster-note/components':
-        specifier: file:../../vendor/hamster-note-components-0.4.0-beta.0.tgz
-        version: file:vendor/hamster-note-components-0.4.0-beta.0.tgz(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/jest-preset@0.86.3(@babel/core@7.29.7)(react@19.2.3))(@react-native/metro-config@0.86.3(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)
+        specifier: 0.4.0-beta.0
+        version: 0.4.0-beta.0(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/jest-preset@0.86.3(@babel/core@7.29.7)(react@19.2.3))(@react-native/metro-config@0.86.3(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)
       perfect-freehand:
         specifier: 1.2.3
         version: 1.2.3
@@ -1410,9 +1409,8 @@ packages:
     resolution: {integrity: sha512-J3eL4n4h5QTwfD0SIz8OIk6/+sOL/hFZAMacgCM07UNlxBQfJipEpIC2AQxvGkbYeStByJ0TVhQAJo+DeNgaSQ==, tarball: https://registry.npmjs.org/@expo/xcpretty/-/xcpretty-4.4.5.tgz}
     hasBin: true
 
-  '@hamster-note/components@file:vendor/hamster-note-components-0.4.0-beta.0.tgz':
-    resolution: {integrity: sha512-PVlGc9WwkzPoXICilffOiaIqGhENhqXpPDnHvHOVVo7G+0vyEmrW4z6BgvEF8voXX/w5SfILXkHtPUdDJTZz5w==, tarball: file:vendor/hamster-note-components-0.4.0-beta.0.tgz}
-    version: 0.4.0-beta.0
+  '@hamster-note/components@0.4.0-beta.0':
+    resolution: {integrity: sha512-PVlGc9WwkzPoXICilffOiaIqGhENhqXpPDnHvHOVVo7G+0vyEmrW4z6BgvEF8voXX/w5SfILXkHtPUdDJTZz5w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       react: ^19.0.0
@@ -7337,7 +7335,7 @@ snapshots:
       chalk: 4.1.2
       js-yaml: 4.3.2
 
-  '@hamster-note/components@file:vendor/hamster-note-components-0.4.0-beta.0.tgz(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/jest-preset@0.86.3(@babel/core@7.29.7)(react@19.2.3))(@react-native/metro-config@0.86.3(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)':
+  '@hamster-note/components@0.4.0-beta.0(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@react-native/jest-preset@0.86.3(@babel/core@7.29.7)(react@19.2.3))(@react-native/metro-config@0.86.3(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.3))(react@19.2.3)':
     dependencies:
       react: 19.2.3
     optionalDependencies:

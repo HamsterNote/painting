@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 `@hamster-note/painting` 与 `@hamster-note/painting-board` 同步发布，后者精确依赖 painting `0.9.3`。
 
 - HAM-446：WebView 工具栏和 React Native 面板复用 components 0.4 的按钮，沿用现有工具交互。
+- HAM-447：工作区从公开 npm 安装 `@hamster-note/components@0.4.0-beta.0`。
 
 ## [0.9.2] - 2026-11-14
 
