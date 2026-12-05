@@ -62,6 +62,7 @@ const legacyWebProject = {
     '/__tests__/task15-regression\\.test\\.ts$',
   ],
   moduleNameMapper: {
+    '^@hamster-note/components/styles\\.css$': '<rootDir>/jest.mockCSS.js',
     '^react-native$': '<rootDir>/jest.mockRN.js',
     '^@hamster-note/painting$': '<rootDir>/packages/painting/src/index.ts',
     '^@hamster-note/painting/(.*)$': '<rootDir>/packages/painting/src/$1',

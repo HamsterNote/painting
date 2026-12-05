@@ -7,7 +7,6 @@ import {
   type ReactNode,
 } from 'react';
 import type { PaneToolbarLayout, ToolbarOccupiedSpace } from './types';
-import { paneToolbarStyles } from './styles';
 
 export type ToolbarShellProps = {
   children: ReactNode;
@@ -107,7 +106,6 @@ export const ToolbarShell = forwardRef<HTMLDivElement, ToolbarShellProps>(functi
         minWidth: 0,
       }}
     >
-      <style>{paneToolbarStyles}</style>
       {auxiliary}
       {!collapsed ? (
         <div
@@ -115,7 +113,14 @@ export const ToolbarShell = forwardRef<HTMLDivElement, ToolbarShellProps>(functi
           role="toolbar"
           aria-label={label}
           data-interactive="true"
-          className={`hn-pane-toolbar ${toolbarProps?.className ?? ''}`}
+          className={`hn-pane-toolbar hn-toolbar hn-toolbar--strip ${toolbarProps?.className ?? ''}`}
+          style={{
+            pointerEvents: 'auto',
+            userSelect: 'none',
+            WebkitUserSelect: 'none',
+            WebkitTouchCallout: 'none',
+            ...toolbarProps?.style,
+          }}
           onFocusCapture={(event) => {
             const strip = event.currentTarget;
             const rect = (event.target as HTMLElement).getBoundingClientRect();
@@ -123,29 +128,6 @@ export const ToolbarShell = forwardRef<HTMLDivElement, ToolbarShellProps>(functi
             if (rect.left < bounds.left + 8) strip.scrollLeft -= bounds.left + 8 - rect.left;
             if (rect.right > bounds.right - 8) strip.scrollLeft += rect.right - bounds.right + 8;
             toolbarProps?.onFocusCapture?.(event);
-          }}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            flexWrap: 'nowrap',
-            flex: '0 1 auto',
-            minWidth: 0,
-            width: 'max-content',
-            maxWidth: 'calc(100% - 32px)',
-            height: 60,
-            padding: '7px 12px',
-            boxSizing: 'border-box',
-            borderRadius: 30,
-            border: '1px solid #E2E5EA',
-            background: '#F5F6F8',
-            boxShadow: '0 6px 24px rgba(15,23,42,0.12)',
-            overflowX: 'auto',
-            scrollbarWidth: 'none',
-            pointerEvents: 'auto',
-            userSelect: 'none',
-            WebkitUserSelect: 'none',
-            WebkitTouchCallout: 'none',
-            ...toolbarProps?.style,
           }}
         >
           {children}

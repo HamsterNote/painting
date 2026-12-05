@@ -1,3 +1,4 @@
+import '@hamster-note/components/styles.css';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LayeredPaintingBoard, createEditor } from '@hamster-note/painting-board';

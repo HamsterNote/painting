@@ -1,3 +1,4 @@
+import '@hamster-note/components/styles.css';
 import { createRoot } from 'react-dom/client';
 import { ToolbarShell, ToolbarFileMenu } from '@hamster-note/painting/toolbar';
 import { files, useFixtureHost } from './shared';
