@@ -169,7 +169,7 @@ export function Toolbar({
           <path
             d="M 5 17 C 5 0, 35 24, 35 7"
             fill="none"
-            stroke={supportedColor ? style.color : '#9AA5B5'}
+            stroke={supportedColor ? style.color : 'var(--hn-color-text-muted)'}
             strokeWidth={
               supportedColor
                 ? 1 + (5 * Math.log(Math.max(0.5, Math.min(200, width)) / 0.5)) / Math.log(400)
@@ -205,7 +205,7 @@ export function Toolbar({
         <button
           ref={collapseButton}
           type="button"
-          className="hn-painting-collapse"
+          className="hn-painting-collapse hn-toolbar-toggle"
           data-interactive="true"
           aria-label={collapsed ? '展开工具栏' : '收起工具栏'}
           aria-expanded={!collapsed}

@@ -1,4 +1,3 @@
-import { paneToolbarStyles } from './styles';
 import type { PaneToolbarLayout } from './types';
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 
@@ -174,7 +173,7 @@ export function ToolbarPopover({
       role={menu ? 'menu' : 'dialog'}
       aria-label={label}
       data-interactive="true"
-      className={`hn-pane-toolbar hn-pane-panel ${className}`}
+      className={`hn-pane-toolbar hn-pane-panel hn-toolbar hn-toolbar--panel ${className}`}
       style={{
         position: 'fixed',
         ...position,
@@ -202,7 +201,6 @@ export function ToolbarPopover({
         items[next]?.focus();
       }}
     >
-      <style>{paneToolbarStyles}</style>
       {children}
     </div>
   );

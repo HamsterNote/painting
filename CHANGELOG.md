@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- HAM-459：工具栏外壳、面板和状态样式改用 components 主题 token，painting 与 painting-board 保持同版本发布。
+
 ## [0.9.3] - 2026-12-01
 
 `@hamster-note/painting` 与 `@hamster-note/painting-board` 同步发布，后者精确依赖 painting `0.9.3`。

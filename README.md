@@ -108,4 +108,4 @@ Expo dev client 的构建、局域网连接与两条路由的设备验收步骤�
 
 ## 共享文件工具栏（0.9.0）
 
-`@hamster-note/painting/toolbar` 提供轻量外壳、文件菜单、异步宿主请求与按栏 safe area 类型。painting 的 Toolbar / PaintingBoard 支持相同的可选文件与布局 props；旧宿主默认保持原样。见 [接入契约与验证](docs/toolbar.md)。
+`@hamster-note/painting/toolbar` 提供轻量外壳、文件菜单、异步宿主请求与按栏 safe area 类型。painting 的 Toolbar / PaintingBoard 支持相同的可选文件与布局 props。Web 宿主在入口导入 `@hamster-note/components/styles.css`，可用 components 的 `ThemeProvider` 设定亮暗及主题色。见 [接入契约与验证](docs/toolbar.md)。
