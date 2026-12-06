@@ -43,7 +43,9 @@ export function ToolbarPopover({
             right: layout.bounds.left + layout.bounds.width,
             bottom: layout.bounds.top + layout.bounds.height,
           }
-        : measured;
+        : measured && measured.width > 0 && measured.height > 0
+          ? measured
+          : undefined;
       const viewportTop = visual?.offsetTop ?? 0;
       const viewportBottom = viewportTop + (visual?.height ?? view.innerHeight);
       const visibleTop = Math.max(viewportTop, board?.top ?? viewportTop);
