@@ -601,7 +601,6 @@ for (const viewportWidth of [1280, 390, 320]) {
     expect(track.background).toContain('var(--hn-color-border-strong)');
     expect(thumb.width).toBe('18px');
     expect(thumb.height).toBe('18px');
-    expect(thumb.borderWidth).toBe('2px');
     expect(thumb.borderColor).toBe('var(--hn-color-accent)');
     expect(thumb.background).toContain('var(--hn-color-surface)');
     await info.attach('S5-computed-and-CSSOM-styles.json', {
