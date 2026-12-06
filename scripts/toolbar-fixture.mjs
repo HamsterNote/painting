@@ -25,6 +25,7 @@ for (const name of ['light', 'painting']) {
   if (
     name === 'light' &&
     inputs.some((input) =>
+      !input.endsWith('.css') &&
       /painting\/lib\/module\/(core|layered|input)|perfect-freehand|react-native/.test(input)
     )
   )
@@ -34,13 +35,13 @@ for (const name of ['light', 'painting']) {
   await writeFile(`${output}/${name}-modules.json`, JSON.stringify(inputs, null, 2));
   await writeFile(
     `${output}/${name}.html`,
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;font:14px system-ui}button,select{min-height:44px}output{max-width:120px;overflow:hidden}</style><div id="root"></div><script type="module" src="/${name}.js"></script>`
+    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/${name}.css"><style>html,body{margin:0;font:14px system-ui}button,select{min-height:44px}output{max-width:120px;overflow:hidden}</style><div id="root"></div><script type="module" src="/${name}.js"></script>`
   );
 }
 
 const server = createServer(async (request, response) => {
   const name = new URL(request.url, 'http://localhost').pathname.slice(1) || 'light.html';
-  if (!/^(light|painting)(\.html|\.js|-modules\.json)$/.test(name)) {
+  if (!/^(light|painting)(\.html|\.js|\.css|-modules\.json)$/.test(name)) {
     response.writeHead(404).end();
     return;
   }
@@ -49,9 +50,11 @@ const server = createServer(async (request, response) => {
       'Content-Type',
       name.endsWith('.js')
         ? 'text/javascript'
-        : name.endsWith('.json')
-          ? 'application/json'
-          : 'text/html'
+        : name.endsWith('.css')
+          ? 'text/css'
+          : name.endsWith('.json')
+            ? 'application/json'
+            : 'text/html'
     );
     response.end(await readFile(path.join(output, name)));
   } catch {

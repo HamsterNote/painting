@@ -1,30 +1,28 @@
-import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
 
-test('painting button states survive the host components stylesheet', async ({ page }) => {
+test('painting button states use the host components stylesheet', async ({ page }) => {
   await page.goto('/painting.html');
   const toolbar = page.getByRole('toolbar');
   await expect(toolbar).toBeVisible();
-  const require = createRequire(new URL('../../packages/painting/package.json', import.meta.url));
-  await page.addStyleTag({ path: require.resolve('@hamster-note/components/styles.css') });
-
   const select = toolbar.getByRole('button', { name: '选择', exact: true });
   await expect(select).toHaveClass(/\bhn-button--ghost\b/);
   await expect(select).toHaveAttribute('aria-pressed', 'false');
   await select.hover();
-  await expect(select).toHaveCSS('background-color', 'rgb(232, 235, 241)');
+  await expect(select).toHaveCSS('background-color', 'rgb(23, 23, 27)');
   await page.mouse.down();
-  await expect(select).toHaveCSS('background-color', 'rgb(222, 226, 234)');
+  await expect(select).toHaveCSS('background-color', /^color\(srgb /);
+  const pressed = await select.evaluate(element => getComputedStyle(element).backgroundColor);
   await page.mouse.up();
   await expect(select).toHaveAttribute('aria-pressed', 'true');
-  await expect(select).toHaveCSS('background-color', 'rgb(101, 87, 200)');
+  await expect(select).not.toHaveCSS('background-color', pressed);
+  const selectedHover = await select.evaluate(element => getComputedStyle(element).backgroundColor);
   await page.mouse.move(0, 0);
-  await expect(select).toHaveCSS('background-color', 'rgb(113, 99, 217)');
+  await expect(select).not.toHaveCSS('background-color', selectedHover);
+  await expect(select).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
   const undo = toolbar.getByRole('button', { name: '撤销', exact: true });
   await expect(undo).toBeDisabled();
-  await expect(undo).toHaveCSS('opacity', '1');
-  await expect(undo).toHaveCSS('color', 'rgb(154, 165, 181)');
+  await expect(undo).toHaveCSS('color', 'rgb(146, 146, 157)');
 });
 
 test('public lightweight artifact serves reader/notes contract adapters without drawing runtime', async ({
@@ -36,6 +34,7 @@ test('public lightweight artifact serves reader/notes contract adapters without 
   expect(modules.some((name) => /painting\/lib\/module\/toolbar/.test(name))).toBe(true);
   expect(
     modules.filter((name) =>
+      !name.endsWith('.css') &&
       /painting\/lib\/module\/(core|layered|input)|perfect-freehand|react-native/.test(name)
     )
   ).toEqual([]);

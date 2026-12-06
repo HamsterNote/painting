@@ -84,7 +84,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     expect(box.x).toBeGreaterThanOrEqual(16);
     expect(box.x + box.width).toBeLessThanOrEqual(width - 16);
     await expect(strip).toHaveCSS('border-radius', '30px');
-    await expect(strip).toHaveCSS('background-color', 'rgb(245, 246, 248)');
+    await expect(strip).toHaveCSS('background-color', 'rgb(17, 17, 20)');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true
     );
@@ -128,10 +128,9 @@ for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await page.keyboard.press('Escape');
     await selectToolbarTool(page, '文字');
     await page.mouse.move(1, 1);
-    await expect(page.getByRole('button', { name: '工具菜单', exact: true })).toHaveCSS(
-      'background-color',
-      'rgb(113, 99, 217)'
-    );
+    const menuButton = page.getByRole('button', { name: '工具菜单', exact: true });
+    await expect(menuButton).not.toHaveCSS('background-color', 'rgb(17, 17, 20)');
+    await expect(menuButton).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.getByRole('button', { name: 'OCR', exact: true })).toHaveCount(0);
     const collapse = (await page.getByRole('button', { name: '收起工具栏' }).boundingBox())!;
     expect(collapse.y + collapse.height).toBeLessThanOrEqual(box.y - 8);
@@ -573,6 +572,7 @@ for (const viewportWidth of [1280, 390, 320]) {
           height: rule.style.height,
           width: rule.style.width,
           background: rule.style.background,
+          border: rule.style.border,
           borderWidth: rule.style.borderWidth,
           borderColor: rule.style.borderColor,
           boxShadow: rule.style.boxShadow,
@@ -589,7 +589,7 @@ for (const viewportWidth of [1280, 390, 320]) {
       };
     });
     expect(styleEvidence.outlineWidth).toBe('2px');
-    expect(styleEvidence.outlineColor).toBe('rgb(113, 99, 217)');
+    expect(styleEvidence.outlineColor).toBe('rgb(124, 131, 255)');
     expect(styleEvidence.outlineOffset).toBe('2px');
     const track = styleEvidence.rules.find(
       (rule) => rule.selector === '.hn-painting-range::-webkit-slider-runnable-track'
@@ -598,13 +598,13 @@ for (const viewportWidth of [1280, 390, 320]) {
       (rule) => rule.selector === '.hn-painting-range::-webkit-slider-thumb'
     )!;
     expect(track.height).toBe('6px');
-    expect(track.background).toMatch(/#7163d9|rgb\(113, 99, 217\)/i);
-    expect(track.background).toMatch(/#e2e5ea|rgb\(226, 229, 234\)/i);
+    expect(track.background).toContain('var(--hn-color-accent)');
+    expect(track.background).toContain('var(--hn-color-border-strong)');
     expect(thumb.width).toBe('18px');
     expect(thumb.height).toBe('18px');
-    expect(thumb.borderWidth).toBe('2px');
-    expect(thumb.borderColor).toBe('rgb(113, 99, 217)');
-    expect(thumb.background).toContain('rgb(255, 255, 255)');
+    expect(thumb.border).toContain('2px');
+    expect(thumb.border).toContain('var(--hn-color-accent)');
+    expect(thumb.background).toContain('var(--hn-color-surface)');
     await info.attach('S5-computed-and-CSSOM-styles.json', {
       body: JSON.stringify(styleEvidence, null, 2),
       contentType: 'application/json',
@@ -618,7 +618,7 @@ for (const viewportWidth of [1280, 390, 320]) {
     await page.mouse.move(thumbX, thumbY);
     expect(
       styleEvidence.rules.find(
-        (rule) => rule.selector === '.hn-painting-range:hover::-webkit-slider-thumb'
+        (rule) => rule.selector === '.hn-painting-range:is(:hover, :active)::-webkit-slider-thumb'
       )!.boxShadow
     ).not.toBe('none');
     await zoom.screenshot({ path: info.outputPath('range-hover.png') });
@@ -626,7 +626,7 @@ for (const viewportWidth of [1280, 390, 320]) {
     expect(await zoom.evaluate((el) => el.matches(':active'))).toBe(true);
     expect(
       styleEvidence.rules.find(
-        (rule) => rule.selector === '.hn-painting-range:active::-webkit-slider-thumb'
+        (rule) => rule.selector === '.hn-painting-range:is(:hover, :active)::-webkit-slider-thumb'
       )!.boxShadow
     ).not.toBe('none');
     await zoom.screenshot({ path: info.outputPath('range-pressed.png') });

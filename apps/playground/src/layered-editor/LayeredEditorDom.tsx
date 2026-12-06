@@ -1,5 +1,7 @@
 'use dom';
 
+import '@hamster-note/components/styles.css';
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createEditor, type LayeredEditorController } from '@hamster-note/painting/layered';
 import { LayeredPaintingBoard } from '@hamster-note/painting-board';
