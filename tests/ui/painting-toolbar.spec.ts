@@ -618,7 +618,7 @@ for (const viewportWidth of [1280, 390, 320]) {
     await page.mouse.move(thumbX, thumbY);
     expect(
       styleEvidence.rules.find(
-        (rule) => rule.selector === '.hn-painting-range:hover::-webkit-slider-thumb'
+        (rule) => rule.selector === '.hn-painting-range:is(:hover, :active)::-webkit-slider-thumb'
       )!.boxShadow
     ).not.toBe('none');
     await zoom.screenshot({ path: info.outputPath('range-hover.png') });
@@ -626,7 +626,7 @@ for (const viewportWidth of [1280, 390, 320]) {
     expect(await zoom.evaluate((el) => el.matches(':active'))).toBe(true);
     expect(
       styleEvidence.rules.find(
-        (rule) => rule.selector === '.hn-painting-range:active::-webkit-slider-thumb'
+        (rule) => rule.selector === '.hn-painting-range:is(:hover, :active)::-webkit-slider-thumb'
       )!.boxShadow
     ).not.toBe('none');
     await zoom.screenshot({ path: info.outputPath('range-pressed.png') });
