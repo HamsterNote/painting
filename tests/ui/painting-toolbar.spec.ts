@@ -572,6 +572,7 @@ for (const viewportWidth of [1280, 390, 320]) {
           height: rule.style.height,
           width: rule.style.width,
           background: rule.style.background,
+          border: rule.style.border,
           borderWidth: rule.style.borderWidth,
           borderColor: rule.style.borderColor,
           boxShadow: rule.style.boxShadow,
@@ -601,7 +602,8 @@ for (const viewportWidth of [1280, 390, 320]) {
     expect(track.background).toContain('var(--hn-color-border-strong)');
     expect(thumb.width).toBe('18px');
     expect(thumb.height).toBe('18px');
-    expect(thumb.borderColor).toBe('var(--hn-color-accent)');
+    expect(thumb.border).toContain('2px');
+    expect(thumb.border).toContain('var(--hn-color-accent)');
     expect(thumb.background).toContain('var(--hn-color-surface)');
     await info.attach('S5-computed-and-CSSOM-styles.json', {
       body: JSON.stringify(styleEvidence, null, 2),
